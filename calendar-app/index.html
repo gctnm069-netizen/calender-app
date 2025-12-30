@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>くりかえし作業カレンダー</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>くりかえし作業カレンダー</h1>
+    <div class="header-controls">
+      <button id="showCalendarViewBtn" class="tab-btn active">カレンダー</button>
+      <button id="showRecurringViewBtn" class="tab-btn">くりかえし作業</button>
+      <button id="toggleMonthsBtn">全期間表示に切替</button>
+      <button id="togglePastMonthsBtn">過去の月を表示</button>
+      <button id="showTodayViewBtn">今日だけの予定</button>
+      <span id="currentYearLabel"></span>
+    </div>
+  </header>
+
+  <!-- 変更保存バー -->
+  <div id="saveBar" class="save-bar hidden">
+    <span>変更があります。保存しますか？</span>
+    <div class="save-bar-buttons">
+      <button id="saveChangesBtn" class="primary-btn">保存する</button>
+      <button id="discardChangesBtn" class="secondary-btn">保存しない</button>
+    </div>
+  </div>
+
+  <main class="main-layout">
+    <!-- カレンダー画面 -->
+    <section id="calendarView" class="view-section">
+      <section class="calendar-section">
+        <h2>カレンダー</h2>
+        <div id="calendarContainer"></div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          日本の祝祭日は黒い文字で表示されています。<br />
+          カレンダー内のセルをクリックすると、直接メモ入力ができます。
+        </p>
+      </footer>
+    </section>
+
+    <!-- くりかえし作業画面 -->
+    <section id="recurringView" class="view-section hidden">
+      <section class="side-section">
+        <h2>くりかえし作業入力</h2>
+        <form id="recurringForm" class="form">
+          <div class="form-row">
+            <label for="taskName">作業名</label>
+            <input type="text" id="taskName" required placeholder="例：ゴミ出し" />
+          </div>
+
+          <div class="form-row">
+            <label for="startDate">開始日</label>
+            <input type="date" id="startDate" required />
+          </div>
+
+          <div class="form-row">
+            <label for="endDate">終了日（省略可）</label>
+            <input type="date" id="endDate" />
+          </div>
+
+          <div class="form-row">
+            <label for="frequencyType">くりかえし種類</label>
+            <select id="frequencyType" required>
+              <option value="daily">毎日</option>
+              <option value="weekly">毎週</option>
+              <option value="monthly">毎月</option>
+              <option value="interval">N日ごと</option>
+            </select>
+          </div>
+
+          <div class="form-row" id="intervalRow">
+            <label for="intervalDays">N日ごとの場合の間隔（日）</label>
+            <input type="number" id="intervalDays" min="1" value="1" />
+          </div>
+
+          <div class="form-row">
+            <label for="taskColor">表示色</label>
+            <input type="color" id="taskColor" value="#000000" />
+          </div>
+
+          <button type="submit" class="primary-btn" id="recurringSubmitBtn">登録</button>
+        </form>
+
+        <div class="recurring-header-row">
+          <h2>くりかえし作業一覧</h2>
+          <button id="exportExcelBtn" class="secondary-btn">Excel出力</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="recurringTable">
+            <thead>
+              <tr>
+                <th>作業名</th>
+                <th>種類</th>
+                <th>間隔</th>
+                <th>期間</th>
+                <th>回数</th>
+                <th>編集</th>
+                <th>削除</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- JS で挿入 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 今日だけの予定を表示するオーバーレイ -->
+  <div id="todayOverlay" class="overlay hidden">
+    <div class="overlay-content">
+      <div class="overlay-header">
+        <h2 id="todayTitle">今日の予定</h2>
+        <button id="closeTodayOverlayBtn" class="overlay-close-btn">閉じる</button>
+      </div>
+      <div id="todayTasksContainer"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
